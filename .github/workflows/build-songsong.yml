@@ -1,0 +1,56 @@
+name: Build Song Song APK
+
+on:
+  push:
+    branches: [songsong]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Cài NDK cho lõi vỏ ảo
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "ndk;29.0.13846066" > /dev/null
+
+      - name: Đóng gói Song Song
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :songsong:assembleRelease --stacktrace 2>&1 | tee build.log
+          test ${PIPESTATUS[0]} -eq 0
+
+      - name: Ghi lỗi biên dịch (nếu có)
+        if: failure()
+        run: |
+          grep -E "^e: |error:|FAILURE|What went wrong" -A3 build.log | head -80 > errors.txt || true
+          while IFS= read -r line; do echo "::error::$line"; done < errors.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SongSong-APK
+          path: songsong/build/outputs/apk/release/*.apk
+
+      - name: Đăng bản tải về
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="songsong-v0.1.${{ github.run_number }}"
+          gh release create "$TAG" songsong/build/outputs/apk/release/*.apk \
+            --target "${{ github.sha }}" \
+            --title "Song Song – Quế Lào Cai, bản thử ${{ github.run_number }}" \
+            --notes "Ứng dụng nhân bản Zalo và ứng dụng khác. Không quảng cáo, không gửi dữ liệu. Tải tệp .apk bên dưới về điện thoại để cài." \
+            --prerelease

@@ -1,0 +1,9 @@
+<resources>
+    <color name="cinnamon">#8B4513</color>
+    <color name="cinnamon_dark">#5C2E0E</color>
+    <color name="cinnamon_light">#F6EBDD</color>
+    <color name="leaf">#2E7D32</color>
+    <color name="ink">#2B1B10</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ic_launcher_background">#8B4513</color>
+</resources>

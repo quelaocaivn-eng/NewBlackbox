@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Hai thanh quế song song -->
+    <path android:fillColor="#F6EBDD"
+        android:pathData="M36,30 h12 a4,4 0 0 1 4,4 v40 a4,4 0 0 1 -4,4 h-12 a4,4 0 0 1 -4,-4 v-40 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#D9B48F"
+        android:pathData="M38,34 h8 v40 h-8 z" />
+    <path android:fillColor="#F6EBDD"
+        android:pathData="M60,30 h12 a4,4 0 0 1 4,4 v40 a4,4 0 0 1 -4,4 h-12 a4,4 0 0 1 -4,-4 v-40 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#D9B48F"
+        android:pathData="M62,34 h8 v40 h-8 z" />
+    <!-- Lá xanh -->
+    <path android:fillColor="#4CAF50"
+        android:pathData="M54,22 c8,-6 18,-4 20,-2 c-2,8 -10,12 -20,10 z" />
+</vector>

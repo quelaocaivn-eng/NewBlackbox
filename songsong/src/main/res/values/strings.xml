@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Song Song</string>
+    <string name="tagline">Chạy hai tài khoản trên một điện thoại · Quế Lào Cai</string>
+    <string name="title_picker">Chọn ứng dụng để nhân bản</string>
+    <string name="title_about">Giới thiệu</string>
+    <string name="add_app">Thêm ứng dụng</string>
+    <string name="empty_title">Chưa có ứng dụng nhân bản</string>
+    <string name="empty_body">Bấm \"Thêm ứng dụng\", chọn Zalo hoặc ứng dụng khác để tạo bản thứ hai và đăng nhập tài khoản khác.</string>
+    <string name="search_hint">Tìm ứng dụng</string>
+    <string name="cloning">Đang tạo bản nhân %1$s…</string>
+    <string name="clone_done">Đã tạo %1$s</string>
+    <string name="clone_failed">Không tạo được bản nhân: %1$s</string>
+    <string name="launch_failed">Không mở được %1$s. Anh thử xoá rồi tạo lại bản nhân.</string>
+    <string name="engine_missing">Chưa gắn lõi vỏ ảo, bản này chỉ để xem giao diện.</string>
+    <string name="menu_shortcut">Tạo lối tắt ngoài màn hình</string>
+    <string name="menu_rename">Đổi tên</string>
+    <string name="menu_delete">Xoá bản nhân</string>
+    <string name="menu_about">Giới thiệu</string>
+    <string name="rename_title">Đổi tên bản nhân</string>
+    <string name="delete_confirm">Xoá bản nhân %1$s? Tin nhắn và dữ liệu trong bản nhân này sẽ mất.</string>
+    <string name="ok">Đồng ý</string>
+    <string name="cancel">Huỷ</string>
+    <string name="delete">Xoá</string>
+    <string name="shortcut_added">Đã gửi yêu cầu tạo lối tắt</string>
+    <string name="shortcut_unsupported">Màn hình chính của máy không hỗ trợ lối tắt</string>
+    <string name="clone_label">%1$s %2$d</string>
+    <string name="about_body">Song Song là ứng dụng riêng của Quế Lào Cai (quelaocai.com), giúp chạy thêm một bản Zalo hoặc ứng dụng khác để dùng tài khoản thứ hai.\n\n• Không có quảng cáo.\n• Không thu thập, không gửi dữ liệu của anh đi đâu.\n• Dữ liệu các bản nhân nằm trong máy, xoá ứng dụng là xoá hết.\n\nLõi vỏ ảo: NewBlackbox (giấy phép Apache 2.0).</string>
+    <string name="version_fmt">Phiên bản %1$s</string>
+</resources>

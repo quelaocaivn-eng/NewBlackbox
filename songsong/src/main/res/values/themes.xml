@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.SongSong" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/cinnamon</item>
+        <item name="colorPrimaryDark">@color/cinnamon_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/leaf</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/cinnamon_light</item>
+        <item name="android:statusBarColor">@color/cinnamon_dark</item>
+    </style>
+    <style name="Theme.SongSong.Transparent" parent="Theme.SongSong">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>
