@@ -49,7 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="tj-v0.3.${{ github.run_number }}"
+          TAG="tj-v0.4.${{ github.run_number }}"
           mkdir -p ky-tam
           for f in songsong/build/outputs/apk/release/*.apk; do
             cp "$f" "ky-tam/$(basename "${f%.apk}")-ky-tam.apk"
