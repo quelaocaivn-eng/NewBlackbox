@@ -50,8 +50,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="tj-v0.3.${{ github.run_number }}"
-          gh release create "$TAG" songsong/build/outputs/apk/release/*.apk \
+          mkdir -p ky-tam
+          for f in songsong/build/outputs/apk/release/*.apk; do
+            cp "$f" "ky-tam/$(basename "${f%.apk}")-ky-tam.apk"
+          done
+          gh release create "$TAG" ky-tam/*.apk \
             --target "${{ github.sha }}" \
-            --title "T&J – Quế Lào Cai, bản thử ${{ github.run_number }}" \
-            --notes "T&J: ứng dụng nhân bản Zalo và ứng dụng khác, tối ưu cho máy 64 bit. Không quảng cáo, không gửi dữ liệu. Tải tệp .apk bên dưới về điện thoại để cài." \
+            --title "T&J – bản kỹ thuật ${{ github.run_number }} (ký tạm)" \
+            --notes "Bản kỹ thuật, ký bằng khóa tạm của máy dựng. Không dùng để cài. Bản để cài được ký bằng khóa cố định riêng và gửi trực tiếp cho chủ ứng dụng." \
             --prerelease
