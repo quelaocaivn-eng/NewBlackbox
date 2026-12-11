@@ -12,33 +12,30 @@ public final class Slog {
     }
 
     public static int v(String tag, String msg) {
-        return Log.println(Log.VERBOSE, tag, msg);
+        return 0; // T&J: tắt nhật ký mức thấp cho nhẹ
     }
 
     public static int v(String tag, String msg, Throwable tr) {
-        return Log.println(Log.VERBOSE, tag,
-                msg + '\n' + Log.getStackTraceString(tr));
+        return 0; // T&J: tắt nhật ký mức thấp cho nhẹ
     }
 
     
     public static int d(String tag, String msg) {
-        return Log.println(Log.DEBUG, tag, msg);
+        return 0; // T&J: tắt nhật ký mức thấp cho nhẹ
     }
 
     
     public static int d(String tag, String msg, Throwable tr) {
-        return Log.println(Log.DEBUG, tag,
-                msg + '\n' + Log.getStackTraceString(tr));
+        return 0; // T&J: tắt nhật ký mức thấp cho nhẹ
     }
 
     
     public static int i(String tag, String msg) {
-        return Log.println(Log.INFO, tag, msg);
+        return 0; // T&J: tắt nhật ký mức thấp cho nhẹ
     }
 
     public static int i(String tag, String msg, Throwable tr) {
-        return Log.println(Log.INFO, tag,
-                msg + '\n' + Log.getStackTraceString(tr));
+        return 0; // T&J: tắt nhật ký mức thấp cho nhẹ
     }
 
     

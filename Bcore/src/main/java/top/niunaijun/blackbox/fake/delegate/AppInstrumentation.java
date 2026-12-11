@@ -102,7 +102,7 @@ public final class AppInstrumentation extends BaseInstrumentationDelegate implem
     }
 
     private void checkActivity(Activity activity) {
-        Log.d(TAG, "callActivityOnCreate: " + activity.getClass().getName());
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "callActivityOnCreate: " + activity.getClass().getName());
         HackAppUtils.enableQQLogOutput(activity.getPackageName(), activity.getClassLoader());
         checkHCallback();
         HookManager.get().checkEnv(IActivityClientProxy.class);

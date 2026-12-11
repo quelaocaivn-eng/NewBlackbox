@@ -227,7 +227,7 @@ public class HookManager {
     public void checkEnv(Class<?> clazz) {
         IInjectHook iInjectHook = mInjectors.get(clazz);
         if (iInjectHook != null && iInjectHook.isBadEnv()) {
-            Log.d(TAG, "checkEnv: " + clazz.getSimpleName() + " is bad env");
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "checkEnv: " + clazz.getSimpleName() + " is bad env");
             iInjectHook.injectHook();
         }
     }
@@ -236,7 +236,7 @@ public class HookManager {
         for (Class<?> aClass : mInjectors.keySet()) {
             IInjectHook iInjectHook = mInjectors.get(aClass);
             if (iInjectHook != null && iInjectHook.isBadEnv()) {
-                Log.d(TAG, "checkEnv: " + aClass.getSimpleName() + " is bad env");
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "checkEnv: " + aClass.getSimpleName() + " is bad env");
                 iInjectHook.injectHook();
             }
         }

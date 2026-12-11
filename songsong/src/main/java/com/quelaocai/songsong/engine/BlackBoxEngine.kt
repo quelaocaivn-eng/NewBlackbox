@@ -20,7 +20,8 @@ object BlackBoxEngine : CloneEngine {
         core.doAttachBaseContext(base, object : ClientConfiguration() {
             override fun getHostPackageName(): String = base.packageName
             override fun isHideRoot(): Boolean = false
-            override fun isEnableDaemonService(): Boolean = false
+            // Giữ lõi luôn chạy nền để Zalo mở nhanh, phản hồi mượt hơn và nhận tin kịp thời.
+            override fun isEnableDaemonService(): Boolean = true
             override fun isUseVpnNetwork(): Boolean = false
             override fun isDisableFlagSecure(): Boolean = false
             override fun requestInstallPackage(file: File?, userId: Int): Boolean = false

@@ -3,4 +3,7 @@
     <string name="black_box_service_name">:black</string>
     <string name="app_icon">default icon</string>
     <string name="bb_launch_timeout">%1$s chưa mở được.</string>
+    <string name="bb_daemon_channel">Core service</string>
+    <string name="bb_daemon_title">Core</string>
+    <string name="bb_daemon_text">Core services are running</string>
 </resources>

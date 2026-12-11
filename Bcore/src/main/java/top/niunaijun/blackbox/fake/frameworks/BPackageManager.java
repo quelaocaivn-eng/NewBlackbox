@@ -39,7 +39,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
     
     public void resetTransactionThrottler() {
         transactionThrottler.reset();
-        Log.d(TAG, "Transaction throttler reset");
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "Transaction throttler reset");
     }
     
     
@@ -49,7 +49,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
 
     
     public void forceReinitialize() {
-        Log.d(TAG, "Force reinitializing PackageManager service");
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "Force reinitializing PackageManager service");
         clearServiceCache();
         resetTransactionThrottler();
         
@@ -57,7 +57,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
         try {
             IBPackageManagerService service = getService();
             if (service != null) {
-                Log.d(TAG, "Successfully reinitialized PackageManager service");
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "Successfully reinitialized PackageManager service");
             } else {
                 Log.w(TAG, "Failed to reinitialize PackageManager service");
             }
@@ -622,7 +622,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
             BlackBoxCore.getContext().getPackageManager().getPackageInfo(packageName, 0);
             return true;
         } catch (Exception e) {
-            Log.d(TAG, "Fallback isInstalled check failed for " + packageName + ", assuming not installed");
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "Fallback isInstalled check failed for " + packageName + ", assuming not installed");
             
             if (packageName != null && (packageName.equals("com.media.bestrecorder.audiorecorder") || 
                                        packageName.startsWith("top.niunaijun.blackbox"))) {
@@ -697,7 +697,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
         try {
             
             
-            Log.d(TAG, "Skipping PackageManager call to prevent recursion for " + packageName);
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "Skipping PackageManager call to prevent recursion for " + packageName);
             
             
             String[] commonPaths = {
@@ -721,7 +721,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
             
             for (String path : commonPaths) {
                 if (isValidApkPath(path)) {
-                    Log.d(TAG, "Found existing APK at: " + path);
+                    top.niunaijun.blackbox.utils.Slog.d(TAG, "Found existing APK at: " + path);
                     return path;
                 }
             }
@@ -729,7 +729,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
             
             String hashBasedPath = findHashBasedApkPath(packageName);
             if (hashBasedPath != null) {
-                Log.d(TAG, "Found hash-based APK at: " + hashBasedPath);
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "Found hash-based APK at: " + hashBasedPath);
                 return hashBasedPath;
             }
             
@@ -778,7 +778,7 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
                 }
             }
         } catch (Exception e) {
-            Log.d(TAG, "Error searching for hash-based APK path for " + packageName + ": " + e.getMessage());
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "Error searching for hash-based APK path for " + packageName + ": " + e.getMessage());
         }
         
         return null;
@@ -799,19 +799,19 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
             
             
             if (!apkFile.canRead()) {
-                Log.d(TAG, "APK file not readable: " + path);
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "APK file not readable: " + path);
                 return false;
             }
             
             long fileSize = apkFile.length();
             if (fileSize < 1024) { 
-                Log.d(TAG, "APK file too small: " + path + " (size: " + fileSize + ")");
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "APK file too small: " + path + " (size: " + fileSize + ")");
                 return false;
             }
             
             return true;
         } catch (Exception e) {
-            Log.d(TAG, "Error checking APK path " + path + ": " + e.getMessage());
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "Error checking APK path " + path + ": " + e.getMessage());
             return false;
         }
     }

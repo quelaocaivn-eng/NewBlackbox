@@ -175,7 +175,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
     @Override
     public String getPassword(Account account, int userId) throws RemoteException {
         if (Log.isLoggable(TAG, Log.VERBOSE)) {
-            Log.v(TAG, "getPassword: " + account
+            top.niunaijun.blackbox.utils.Slog.v(TAG, "getPassword: " + account
                     + ", caller's uid " + Binder.getCallingUid()
                     + ", pid " + Binder.getCallingPid());
         }
@@ -189,7 +189,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
         if (Log.isLoggable(TAG, Log.VERBOSE)) {
             String msg = String.format("getUserData( account: %s, key: %s, callerUid: %s, pid: %s",
                     account, key, Binder.getCallingUid(), Binder.getCallingPid());
-            Log.v(TAG, msg);
+            top.niunaijun.blackbox.utils.Slog.v(TAG, msg);
         }
         Objects.requireNonNull(account, "account cannot be null");
         Objects.requireNonNull(key, "key cannot be null");
@@ -353,7 +353,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
     public boolean removeAccountExplicitly(Account account, int userId) throws RemoteException {
         final int callingUid = Binder.getCallingUid();
         if (Log.isLoggable(TAG, Log.VERBOSE)) {
-            Log.v(TAG, "removeAccountExplicitly: " + account
+            top.niunaijun.blackbox.utils.Slog.v(TAG, "removeAccountExplicitly: " + account
                     + ", caller's uid " + callingUid
                     + ", pid " + Binder.getCallingPid());
         }
@@ -570,7 +570,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                     callerPkg);
             if (token != null) {
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "getAuthToken: cache hit ofr custom token authenticator.");
+                    top.niunaijun.blackbox.utils.Slog.v(TAG, "getAuthToken: cache hit ofr custom token authenticator.");
                 }
                 Bundle result = new Bundle();
                 result.putString(AccountManager.KEY_AUTHTOKEN, token);
@@ -1218,7 +1218,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 IAccountManagerResponse response = getResponseAndClose();
                 if (response != null) {
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, getClass().getSimpleName() + " calling onResult() on response "
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, getClass().getSimpleName() + " calling onResult() on response "
                                 + response);
                     }
                     try {
@@ -1281,7 +1281,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 
                 
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "checkAccount: aborting session since we are no longer"
+                    top.niunaijun.blackbox.utils.Slog.v(TAG, "checkAccount: aborting session since we are no longer"
                             + " connected to the authenticator, " + toDebugString());
                 }
                 return;
@@ -1316,7 +1316,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                         accounts[i] = mAccountsWithFeatures.get(i);
                     }
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, getClass().getSimpleName() + " calling onResult() on response "
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, getClass().getSimpleName() + " calling onResult() on response "
                                 + response);
                     }
                     Bundle result = new Bundle();
@@ -1325,7 +1325,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 } catch (RemoteException e) {
                     
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, "failure while notifying response", e);
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, "failure while notifying response", e);
                     }
                 }
             }
@@ -1543,10 +1543,10 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         void bind() {
             if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                Log.v(TAG, "initiating bind to authenticator type " + mAccountType);
+                top.niunaijun.blackbox.utils.Slog.v(TAG, "initiating bind to authenticator type " + mAccountType);
             }
             if (!bindToAuthenticator(mAccountType)) {
-                Log.d(TAG, "bind attempt failed for " + toDebugString());
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "bind attempt failed for " + toDebugString());
                 onError(AccountManager.ERROR_CODE_REMOTE_EXCEPTION, "bind failure");
             }
         }
@@ -1583,7 +1583,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                             "disconnected");
                 } catch (RemoteException e) {
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, "Session.onServiceDisconnected: "
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, "Session.onServiceDisconnected: "
                                 + "caught RemoteException while responding", e);
                     }
                 }
@@ -1600,7 +1600,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                             "timeout");
                 } catch (RemoteException e) {
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, "Session.onTimedOut: caught RemoteException while responding",
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, "Session.onTimedOut: caught RemoteException while responding",
                                 e);
                     }
                 }
@@ -1670,7 +1670,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 try {
                     if (result == null) {
                         if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                            Log.v(TAG, getClass().getSimpleName()
+                            top.niunaijun.blackbox.utils.Slog.v(TAG, getClass().getSimpleName()
                                     + " calling onError() on response " + response);
                         }
                         response.onError(AccountManager.ERROR_CODE_INVALID_RESPONSE,
@@ -1680,7 +1680,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                             result.remove(AccountManager.KEY_AUTHTOKEN);
                         }
                         if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                            Log.v(TAG, getClass().getSimpleName()
+                            top.niunaijun.blackbox.utils.Slog.v(TAG, getClass().getSimpleName()
                                     + " calling onResult() on response " + response);
                         }
                         if ((result.getInt(AccountManager.KEY_ERROR_CODE, -1) > 0) &&
@@ -1695,7 +1695,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 } catch (RemoteException e) {
                     
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, "failure while notifying response", e);
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, "failure while notifying response", e);
                     }
                 }
             }
@@ -1712,19 +1712,19 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             IAccountManagerResponse response = getResponseAndClose();
             if (response != null) {
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, getClass().getSimpleName()
+                    top.niunaijun.blackbox.utils.Slog.v(TAG, getClass().getSimpleName()
                             + " calling onError() on response " + response);
                 }
                 try {
                     response.onError(errorCode, errorMessage);
                 } catch (RemoteException e) {
                     if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                        Log.v(TAG, "Session.onError: caught RemoteException while responding", e);
+                        top.niunaijun.blackbox.utils.Slog.v(TAG, "Session.onError: caught RemoteException while responding", e);
                     }
                 }
             } else {
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "Session.onError: already closed");
+                    top.niunaijun.blackbox.utils.Slog.v(TAG, "Session.onError: already closed");
                 }
             }
         }
@@ -1734,7 +1734,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             AuthenticatorInfo authenticatorInfo = mAuthenticatorCache.authenticators.get(authenticatorType);
             if (authenticatorInfo == null) {
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "there is no authenticator for " + authenticatorType
+                    top.niunaijun.blackbox.utils.Slog.v(TAG, "there is no authenticator for " + authenticatorType
                             + ", bailing out");
                 }
                 return false;
@@ -1755,7 +1755,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             intent.putExtra("_B_|_UserId", mAccounts.userId);
 
             if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                Log.v(TAG, "performing bindService to " + componentName);
+                top.niunaijun.blackbox.utils.Slog.v(TAG, "performing bindService to " + componentName);
             }
             int flags = Context.BIND_AUTO_CREATE;
 
@@ -1763,7 +1763,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
             if (!mContext.bindService(intent, this, flags)) {
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "bindService to " + componentName + " failed");
+                    top.niunaijun.blackbox.utils.Slog.v(TAG, "bindService to " + componentName + " failed");
                 }
                 return false;
             }
@@ -1777,7 +1777,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             Log.e(TAG, "the result is unexpectedly null", new Exception());
         }
         if (Log.isLoggable(TAG, Log.VERBOSE)) {
-            Log.v(TAG, getClass().getSimpleName() + " calling onResult() on response "
+            top.niunaijun.blackbox.utils.Slog.v(TAG, getClass().getSimpleName() + " calling onResult() on response "
                     + response);
         }
         try {
@@ -1786,7 +1786,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             
             
             if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                Log.v(TAG, "failure while notifying response", e);
+                top.niunaijun.blackbox.utils.Slog.v(TAG, "failure while notifying response", e);
             }
         }
     }

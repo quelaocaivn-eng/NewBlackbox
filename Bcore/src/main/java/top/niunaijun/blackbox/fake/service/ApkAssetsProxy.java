@@ -54,7 +54,7 @@ public class ApkAssetsProxy extends ClassInvocationStub {
                                 path.contains(".frro") ||
                                 path.contains("systemui") ||
                                 path.contains("data@resource-cache@"))) {
-                Log.d(TAG, "Blocking problematic overlay path: " + path);
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "Blocking problematic overlay path: " + path);
                 throw new RuntimeException("Blocked problematic overlay path: " + path);
             }
             
@@ -75,7 +75,7 @@ public class ApkAssetsProxy extends ClassInvocationStub {
                                 path.contains(".frro") ||
                                 path.contains("systemui") ||
                                 path.contains("data@resource-cache@"))) {
-                Log.d(TAG, "Blocking problematic native load path: " + path);
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "Blocking problematic native load path: " + path);
                 throw new RuntimeException("Blocked problematic native load path: " + path);
             }
             

@@ -111,7 +111,7 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
     public static class GetCellLocation extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            Log.d(TAG, "getCellLocation");
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "getCellLocation");
             if (BLocationManager.isFakeLocationEnable()) {
                 BCell cell = BLocationManager.get().getCell(BActivityThread.getUserId(), BActivityThread.getAppPackageName());
                 if (cell != null) {
@@ -144,7 +144,7 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
     public static class GetNetworkOperator extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            Log.d(TAG, "getNetworkOperator");
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "getNetworkOperator");
             return method.invoke(who, args);
         }
     }
@@ -165,7 +165,7 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
     public static class GetNeighboringCellInfo extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            Log.d(TAG, "getNeighboringCellInfo");
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "getNeighboringCellInfo");
             if (BLocationManager.isFakeLocationEnable()) {
                 List<BCell> cell = BLocationManager.get().getNeighboringCell(BActivityThread.getUserId(), BActivityThread.getAppPackageName());
                 

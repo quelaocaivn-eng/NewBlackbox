@@ -55,7 +55,7 @@ public class JarManager {
             try {
                 initializeJarEnvironment();
                 mIsInitialized.set(true);
-                Log.i(TAG, "JAR environment initialized successfully");
+                top.niunaijun.blackbox.utils.Slog.i(TAG, "JAR environment initialized successfully");
             } catch (Exception e) {
                 Log.e(TAG, "Failed to initialize JAR environment", e);
             } finally {
@@ -73,7 +73,7 @@ public class JarManager {
         try {
             initializeJarEnvironment();
             mIsInitialized.set(true);
-            Log.i(TAG, "JAR environment initialized successfully");
+            top.niunaijun.blackbox.utils.Slog.i(TAG, "JAR environment initialized successfully");
         } catch (Exception e) {
             Log.e(TAG, "Failed to initialize JAR environment", e);
             throw new RuntimeException("JAR environment initialization failed", e);
@@ -118,7 +118,7 @@ public class JarManager {
             throw new IllegalStateException("BlackBoxCore context is null");
         }
         
-        Log.d(TAG, "Starting JAR environment initialization");
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "Starting JAR environment initialization");
         
         for (JarConfig.JarDefinition jarDef : REQUIRED_JARS) {
             try {
@@ -136,7 +136,7 @@ public class JarManager {
     
     private void processJarFile(Context context, JarConfig.JarDefinition jarDef) throws IOException {
         String jarName = jarDef.getAssetName();
-        Log.d(TAG, "Processing JAR file: " + jarName + " (" + jarDef.getDescription() + ")");
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "Processing JAR file: " + jarName + " (" + jarDef.getDescription() + ")");
         
         
         mJarDefinitions.put(jarName, jarDef);
@@ -149,7 +149,7 @@ public class JarManager {
         
         
         if (targetFile.exists() && isFileValid(targetFile, jarDef)) {
-            Log.d(TAG, "JAR file already exists and is valid: " + jarName);
+            top.niunaijun.blackbox.utils.Slog.d(TAG, "JAR file already exists and is valid: " + jarName);
             mJarCache.put(jarName, targetFile);
             return;
         }
@@ -163,7 +163,7 @@ public class JarManager {
         }
         
         mJarCache.put(jarName, targetFile);
-        Log.d(TAG, "Successfully processed JAR file: " + jarName);
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "Successfully processed JAR file: " + jarName);
     }
     
     
@@ -256,7 +256,7 @@ public class JarManager {
         if (!allValid) {
             Log.w(TAG, "JAR environment verification failed - some required files are missing");
         } else {
-            Log.i(TAG, "JAR environment verification passed");
+            top.niunaijun.blackbox.utils.Slog.i(TAG, "JAR environment verification passed");
         }
     }
     
@@ -265,7 +265,7 @@ public class JarManager {
         mJarCache.clear();
         mJarHashes.clear();
         mJarDefinitions.clear();
-        Log.d(TAG, "JAR cache cleared");
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "JAR cache cleared");
     }
     
     

@@ -39,5 +39,8 @@
     <string name="log_share_title">Gửi nhật ký lỗi của T&amp;J</string>
     <string name="log_failed">Không lấy được nhật ký: %1$s</string>
     <string name="bb_launch_timeout">%1$s chưa mở được. Anh bật quyền quản lý tệp cho T&amp;J rồi thử lại, hoặc vào menu bấm \"Gửi nhật ký lỗi\".</string>
+    <string name="bb_daemon_channel">T&amp;J chạy nền</string>
+    <string name="bb_daemon_title">T&amp;J đang chạy nền</string>
+    <string name="bb_daemon_text">Giữ Zalo trong T&amp;J mở nhanh và nhận tin kịp thời</string>
     <string name="version_fmt">Phiên bản %1$s</string>
 </resources>

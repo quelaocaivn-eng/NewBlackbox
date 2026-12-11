@@ -25,7 +25,7 @@ public class BResourcesManager implements IInjectHook {
     public void injectHook() {
         
         
-        Log.d(TAG, "BResourcesManager hook initialized");
+        top.niunaijun.blackbox.utils.Slog.d(TAG, "BResourcesManager hook initialized");
     }
 
     @Override

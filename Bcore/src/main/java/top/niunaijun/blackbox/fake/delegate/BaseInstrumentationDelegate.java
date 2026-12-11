@@ -90,7 +90,7 @@ public class BaseInstrumentationDelegate extends Instrumentation {
             String resultKey = "results_" + System.currentTimeMillis() + "_" + android.os.Process.myPid();
             storeMethod.invoke(null, resultKey, results);
             
-            android.util.Log.d("BaseInstrumentationDelegate", "Stored results with key: " + resultKey);
+            top.niunaijun.blackbox.utils.Slog.d("BaseInstrumentationDelegate", "Stored results with key: " + resultKey);
         } catch (Exception e) {
             android.util.Log.w("BaseInstrumentationDelegate", "Failed to store results in static storage: " + e.getMessage());
         }
@@ -125,7 +125,7 @@ public class BaseInstrumentationDelegate extends Instrumentation {
                 editor.putInt("pid", android.os.Process.myPid());
                 
                 editor.apply();
-                android.util.Log.d("BaseInstrumentationDelegate", "Stored results in SharedPreferences");
+                top.niunaijun.blackbox.utils.Slog.d("BaseInstrumentationDelegate", "Stored results in SharedPreferences");
             }
         } catch (Exception e) {
             android.util.Log.w("BaseInstrumentationDelegate", "Failed to store results in preferences: " + e.getMessage());

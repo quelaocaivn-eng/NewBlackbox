@@ -54,7 +54,7 @@ public class ResourcesManagerProxy extends ClassInvocationStub {
                                 path.contains(".frro") ||
                                 path.contains("systemui") ||
                                 path.contains("data@resource-cache@"))) {
-                Log.d(TAG, "Blocking problematic ApkAssets load: " + path);
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "Blocking problematic ApkAssets load: " + path);
                 
                 return null;
             }
@@ -76,7 +76,7 @@ public class ResourcesManagerProxy extends ClassInvocationStub {
                                 path.contains(".frro") ||
                                 path.contains("systemui") ||
                                 path.contains("data@resource-cache@"))) {
-                Log.d(TAG, "Blocking problematic overlay path: " + path);
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "Blocking problematic overlay path: " + path);
                 
                 return null;
             }

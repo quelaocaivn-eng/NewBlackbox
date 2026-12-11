@@ -72,7 +72,7 @@ public class ActiveServices {
                 return 0;
             }
             if (runningServiceRecord.mBindCount.get() > 0) {
-                Log.d(TAG, "There are also connections");
+                top.niunaijun.blackbox.utils.Slog.d(TAG, "There are also connections");
                 return 0;
             }
             runningServiceRecord.mStartId.set(0);
