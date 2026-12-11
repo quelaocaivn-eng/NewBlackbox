@@ -1,4 +1,5 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/action_battery" android:title="@string/menu_battery" />
+    <item android:id="@+id/action_logs" android:title="@string/menu_logs" />
     <item android:id="@+id/action_about" android:title="@string/menu_about" />
 </menu>

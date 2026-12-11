@@ -13,8 +13,8 @@ android {
         minSdk 24
         // Lõi vỏ ảo NewBlackbox yêu cầu targetSdk 28 để chạy được ứng dụng bên trong.
         targetSdk rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "0.2.0"
+        versionCode 3
+        versionName "0.2.1"
         // Máy WP35 dùng chip 64 bit: chỉ đóng gói thư viện arm64 cho nhẹ.
         ndk { abiFilters 'arm64-v8a' }
     }

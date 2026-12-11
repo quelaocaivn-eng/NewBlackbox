@@ -31,5 +31,13 @@
     <string name="battery_ok">Mở cài đặt</string>
     <string name="battery_later">Để sau</string>
     <string name="battery_already">T&amp;J đã được phép chạy nền</string>
+    <string name="storage_title">Cho phép quản lý tệp</string>
+    <string name="storage_body">Để Zalo chạy được bên trong T&amp;J, anh bật "Cho phép quản lý tất cả các tệp" cho T&amp;J ở màn hình tiếp theo, rồi quay lại bấm Zalo.</string>
+    <string name="storage_ok">Mở cài đặt</string>
+    <string name="storage_later">Vẫn mở thử</string>
+    <string name="menu_logs">Gửi nhật ký lỗi</string>
+    <string name="log_share_title">Gửi nhật ký lỗi của T&amp;J</string>
+    <string name="log_failed">Không lấy được nhật ký: %1$s</string>
+    <string name="bb_launch_timeout">%1$s chưa mở được. Anh bật quyền quản lý tệp cho T&amp;J rồi thử lại, hoặc vào menu bấm \"Gửi nhật ký lỗi\".</string>
     <string name="version_fmt">Phiên bản %1$s</string>
 </resources>

@@ -25,6 +25,9 @@ public class LauncherActivity extends Activity {
     public static final String KEY_PKG = "launch_pkg";
     public static final String KEY_USER_ID = "launch_user_id";
     private boolean isRunning = false;
+    // Nếu ứng dụng bên trong không lên sau một khoảng thời gian, đóng màn hình chờ thay vì treo mãi.
+    private static final long LAUNCH_TIMEOUT_MS = 45000;
+    private final android.os.Handler mTimeoutHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 
     public static void launch(Intent intent, int userId) {
         try {
@@ -123,6 +126,18 @@ public class LauncherActivity extends Activity {
             
             
             launchAppAsync(launchIntent, userId);
+            final String shownName = appName;
+            mTimeoutHandler.postDelayed(() -> {
+                if (!isRunning && !isFinishing()) {
+                    Slog.w(TAG, "Launch timeout for " + packageName);
+                    try {
+                        android.widget.Toast.makeText(getApplicationContext(),
+                                getString(R.string.bb_launch_timeout, shownName), android.widget.Toast.LENGTH_LONG).show();
+                    } catch (Exception ignored) {
+                    }
+                    finish();
+                }
+            }, LAUNCH_TIMEOUT_MS);
             
         } catch (Exception e) {
             Slog.e(TAG, "Critical error in LauncherActivity.onCreate()", e);
@@ -199,6 +214,12 @@ public class LauncherActivity extends Activity {
                 });
             }
         }, "AppLaunchThread").start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        mTimeoutHandler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     @Override

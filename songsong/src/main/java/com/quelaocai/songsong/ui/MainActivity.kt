@@ -52,13 +52,14 @@ class MainActivity : AppCompatActivity() {
             when (it.itemId) {
                 R.id.action_about -> startActivity(Intent(this, AboutActivity::class.java))
                 R.id.action_battery -> openBatterySettings(fromMenu = true)
+                R.id.action_logs -> Diagnostics.collectAndShare(this)
             }
             true
         }
         b.engineBanner.visibility = if (App.engine.isAvailable) View.GONE else View.VISIBLE
 
         adapter = CloneAdapter(
-            onClick = { CloneActions.launch(this, it) },
+            onClick = { r -> if (StorageAccess.ensure(this) { CloneActions.launch(this, r) }) CloneActions.launch(this, r) },
             onLongClick = { r, v -> showMenu(r, v) },
         )
         b.list.layoutManager = GridLayoutManager(this, 4)
