@@ -13,7 +13,7 @@ data class InstalledApp(
 )
 
 object InstalledApps {
-    /** Các ứng dụng có biểu tượng trên màn hình chính, trừ chính Song Song. */
+    /** Các ứng dụng có biểu tượng trên màn hình chính, trừ chính T&J. */
     fun load(context: Context): List<InstalledApp> {
         val pm = context.packageManager
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)

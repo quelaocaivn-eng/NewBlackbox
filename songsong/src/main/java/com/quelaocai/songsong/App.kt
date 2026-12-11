@@ -14,7 +14,7 @@ class App : Application() {
         try {
             Engines.get().attach(this)
         } catch (e: Throwable) {
-            Log.e("SongSong", "Không nạp được lõi vỏ ảo", e)
+            Log.e("TJ", "Không nạp được lõi vỏ ảo", e)
         }
     }
 
@@ -23,7 +23,7 @@ class App : Application() {
         try {
             Engines.get().onCreate(this)
         } catch (e: Throwable) {
-            Log.e("SongSong", "Lỗi khởi động lõi vỏ ảo", e)
+            Log.e("TJ", "Lỗi khởi động lõi vỏ ảo", e)
         }
     }
 

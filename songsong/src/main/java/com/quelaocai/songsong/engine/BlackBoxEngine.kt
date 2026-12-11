@@ -6,7 +6,7 @@ import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.app.configuration.ClientConfiguration
 import java.io.File
 
-/** Nối Song Song với lõi vỏ ảo NewBlackbox (Apache 2.0). */
+/** Nối T&J với lõi vỏ ảo NewBlackbox (Apache 2.0). */
 object BlackBoxEngine : CloneEngine {
 
     override val isAvailable = true

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Song Song</string>
+    <string name="app_name">T&amp;J</string>
     <string name="tagline">Chạy hai tài khoản trên một điện thoại · Quế Lào Cai</string>
     <string name="title_picker">Chọn ứng dụng để nhân bản</string>
     <string name="title_about">Giới thiệu</string>
@@ -24,6 +24,12 @@
     <string name="shortcut_added">Đã gửi yêu cầu tạo lối tắt</string>
     <string name="shortcut_unsupported">Màn hình chính của máy không hỗ trợ lối tắt</string>
     <string name="clone_label">%1$s %2$d</string>
-    <string name="about_body">Song Song là ứng dụng riêng của Quế Lào Cai (quelaocai.com), giúp chạy thêm một bản Zalo hoặc ứng dụng khác để dùng tài khoản thứ hai.\n\n• Không có quảng cáo.\n• Không thu thập, không gửi dữ liệu của anh đi đâu.\n• Dữ liệu các bản nhân nằm trong máy, xoá ứng dụng là xoá hết.\n\nLõi vỏ ảo: NewBlackbox (giấy phép Apache 2.0).</string>
+    <string name="about_body">T&amp;J là ứng dụng riêng của Quế Lào Cai (quelaocai.com), giúp chạy thêm một bản Zalo hoặc ứng dụng khác để dùng tài khoản thứ hai.\n\n• Không có quảng cáo.\n• Không thu thập, không gửi dữ liệu của anh đi đâu.\n• Dữ liệu các bản nhân nằm trong máy, xoá ứng dụng là xoá hết.\n\nLõi vỏ ảo: NewBlackbox (giấy phép Apache 2.0).</string>
+    <string name="menu_battery">Cho chạy nền để nhận tin</string>
+    <string name="battery_title">Nhận tin Zalo kịp thời</string>
+    <string name="battery_body">Để tin nhắn trong bản nhân báo về ngay cả khi tắt màn hình, anh cho T&amp;J được chạy nền (không bị tiết kiệm pin chặn).</string>
+    <string name="battery_ok">Mở cài đặt</string>
+    <string name="battery_later">Để sau</string>
+    <string name="battery_already">T&amp;J đã được phép chạy nền</string>
     <string name="version_fmt">Phiên bản %1$s</string>
 </resources>

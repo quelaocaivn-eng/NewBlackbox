@@ -16,7 +16,7 @@ interface CloneEngine {
     fun attach(app: Application) {}
     fun onCreate(app: Application) {}
 
-    /** Có phải tiến trình giao diện chính của Song Song không (không phải tiến trình con của vỏ ảo). */
+    /** Có phải tiến trình giao diện chính của T&J không (không phải tiến trình con của vỏ ảo). */
     fun isMainProcess(app: Application): Boolean = true
 
     /** Cài ứng dụng đã có trên máy vào vỏ ảo ở không gian userId. */

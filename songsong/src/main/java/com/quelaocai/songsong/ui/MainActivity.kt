@@ -49,7 +49,10 @@ class MainActivity : AppCompatActivity() {
 
         b.toolbar.inflateMenu(R.menu.main)
         b.toolbar.setOnMenuItemClickListener {
-            if (it.itemId == R.id.action_about) startActivity(Intent(this, AboutActivity::class.java))
+            when (it.itemId) {
+                R.id.action_about -> startActivity(Intent(this, AboutActivity::class.java))
+                R.id.action_battery -> openBatterySettings(fromMenu = true)
+            }
             true
         }
         b.engineBanner.visibility = if (App.engine.isAvailable) View.GONE else View.VISIBLE
@@ -71,9 +74,41 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun ignoringBattery(): Boolean {
+        val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
+        return pm.isIgnoringBatteryOptimizations(packageName)
+    }
+
+    /** Hỏi một lần khi đã có bản nhân, để máy không chặn tin nhắn khi tắt màn hình. */
+    private fun maybeAskBattery() {
+        val prefs = getSharedPreferences("tj_ui", MODE_PRIVATE)
+        if (ignoringBattery() || prefs.getBoolean("battery_asked", false) || store.all().isEmpty()) return
+        prefs.edit().putBoolean("battery_asked", true).apply()
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.battery_title)
+            .setMessage(R.string.battery_body)
+            .setPositiveButton(R.string.battery_ok) { _, _ -> openBatterySettings(fromMenu = false) }
+            .setNegativeButton(R.string.battery_later, null)
+            .show()
+    }
+
+    @android.annotation.SuppressLint("BatteryLife")
+    private fun openBatterySettings(fromMenu: Boolean) {
+        if (ignoringBattery()) {
+            if (fromMenu) android.widget.Toast.makeText(this, R.string.battery_already, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+        val direct = Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+            .setData(android.net.Uri.parse("package:$packageName"))
+        runCatching { startActivity(direct) }.onFailure {
+            runCatching { startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         refresh()
+        maybeAskBattery()
     }
 
     private fun refresh() {
